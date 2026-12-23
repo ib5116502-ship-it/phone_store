@@ -4,7 +4,6 @@ import tokenService from "../services/tokenService.js";
 
 class AuthController {
   async register(req, res) {
-    console.log(req ,33333333333333333333333);
     
     try {
       const { firstName, lastName, email, password, avatar, role } = req.body;
@@ -85,7 +84,7 @@ class AuthController {
   }
 
   async getMe(req , res){
-    const {_id , firstName , lastName , email , avatar , role} = req.user 
+    const {_id , firstName , lastName , email , avatar , role} = req.user
 
     res.json({id: _id , firstName , lastName , email , avatar , role})
   }

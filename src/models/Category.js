@@ -7,18 +7,13 @@ const categorySchema = new mongoose.Schema({
         unique: true,
         trim: true
     },
-    description: {
+    slug: {
         type: String,
-        default: ""
-    },
-    image: {
-        type: String,
-        default: ""
+        required: true,
+        unique: true,
+        trim: true,
+        lowercase: true
     }
-},{
-    timestamps: true 
-}
+})
 
-)
-
-export default mongoose.model("Category", categorySchema)
+export default mongoose.model("Category" , categorySchema)

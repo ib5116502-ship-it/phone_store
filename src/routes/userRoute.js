@@ -10,4 +10,4 @@ router.post("/login", authController.login)
 
 router.get('/me' , auth.authUser , authController.getMe )
 
-export default router
+export default router

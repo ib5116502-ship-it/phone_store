@@ -1,9 +1,9 @@
 import { v4 as uuidv4 } from "uuid";
+import fs from "fs/promises";
 
 class FileService {
   async saveFile(file) {
     try {
-      // проверяем поступил ли файл сюда
       if (!file) {
         throw new Error("Файл не передан");
       }
@@ -33,6 +33,10 @@ class FileService {
         throw new Error("Ошибка при добавлении картинки: " + err)
         
     }
+  }
+
+  async deleteFile(filePath) {
+    await fs.unlink(filePath).catch(() => {});
   }
 }
 
